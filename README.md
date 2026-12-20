@@ -2,6 +2,8 @@
 
 A collection of reusable AI Agent Skills. Each skill packages a focused workflow and instructions that an agent can load when a task matches its trigger conditions.
 
+Repository: [shangxishui/dsh-starter-skills](https://github.com/shangxishui/dsh-starter-skills)
+
 ## Current Skills
 
 | Skill | Description |
@@ -44,25 +46,63 @@ dsh-starter-skills/
 
 ## Installation
 
-Copy the skill directory into a Skills directory supported by your agent. The exact location depends on the agent and its configuration.
+Clone the repository and enter its directory:
 
 ```bash
-# macOS / Linux
-cp -r skills/idea-to-spec <agent-skills-dir>/
+git clone https://github.com/shangxishui/dsh-starter-skills.git
+cd dsh-starter-skills
 ```
+
+The examples below use `/path/to/dsh-starter-skills` for the Bash source path and `C:\path\to\dsh-starter-skills` for the PowerShell source path. Replace these with the actual path where you cloned the repository.
+
+### DeepSeek Harness (DSH)
+
+Choose the installation scope that fits your setup.
+
+**Project-level: `.agents/skills/`**
+
+Run the following commands from the root directory of the target project.
+
+Bash:
+
+```bash
+mkdir -p .agents/skills
+cp -r "/path/to/dsh-starter-skills/skills/idea-to-spec" ".agents/skills/"
+```
+
+PowerShell:
 
 ```powershell
-# Windows PowerShell
-Copy-Item -Recurse skills\idea-to-spec <agent-skills-dir>\
+New-Item -ItemType Directory -Force .agents\skills | Out-Null
+Copy-Item -Recurse "C:\path\to\dsh-starter-skills\skills\idea-to-spec" ".agents\skills"
 ```
 
-After copying, the skill should be available at:
+Expected file location: `.agents/skills/idea-to-spec/SKILL.md`
 
-```text
-<agent-skills-dir>/idea-to-spec/SKILL.md
+**User-level: `~/.dsh/skills/`**
+
+This installs the skill into your user directory.
+
+Bash:
+
+```bash
+mkdir -p "$HOME/.dsh/skills"
+cp -r "/path/to/dsh-starter-skills/skills/idea-to-spec" "$HOME/.dsh/skills/"
 ```
 
-DeepSeek Harness (DSH) is the development and testing environment for this repository. DSH is not the only possible environment: other Agent Skills-compatible tools may be able to load these skills if they support the `SKILL.md` format and directory layout. Compatibility with other agents has not been verified.
+PowerShell:
+
+```powershell
+$skillsDir = Join-Path $HOME '.dsh\skills'
+New-Item -ItemType Directory -Force $skillsDir | Out-Null
+Copy-Item -Recurse "C:\path\to\dsh-starter-skills\skills\idea-to-spec" $skillsDir
+```
+
+Expected file location: `~/.dsh/skills/idea-to-spec/SKILL.md`
+
+For other Agent Skills-compatible tools, copy the `skills/idea-to-spec` directory into the skills directory specified by that tool. Follow the tool's own directory conventions and documentation.
+
+DeepSeek Harness (DSH) is the environment used to develop and review this repository. DSH is not the only possible environment: other Agent Skills-compatible tools may be able to load the skill if they support the `SKILL.md` format and directory layout. Compatibility with other tools has not been verified.
 
 ## Usage Example
 
@@ -90,7 +130,10 @@ The resulting `SPEC.md` is a planning document for the next step of work. It is 
 
 ## Contributing
 
-Contributions are welcome. Please open an issue to discuss a new skill or a change before submitting a pull request.
+Contributions are welcome. Please open an [issue](https://github.com/shangxishui/dsh-starter-skills/issues) to discuss a new skill or a change before submitting a pull request.
+
+- Repository: [shangxishui/dsh-starter-skills](https://github.com/shangxishui/dsh-starter-skills)
+- Issues: [shangxishui/dsh-starter-skills/issues](https://github.com/shangxishui/dsh-starter-skills/issues)
 
 When contributing a skill:
 
